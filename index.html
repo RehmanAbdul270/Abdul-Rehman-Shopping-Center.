@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rehman Shopping Center</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="#home">
+                    <img src="logo.png" alt="Abdul Rehman Shopping Center Logo"
+                        style="height: 60px; width: 140px; object-fit: contain; object-position: left; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#general-store">General Store</a>
+                <a href="#cosmetics">Cosmetics</a>
+                <a href="#kids-garments">Kids Garments</a>
+                <a href="#gents-garments">Gents Garments</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <button class="cart-btn" id="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#home">Home</a>
+            <a href="#general-store">General Store</a>
+            <a href="#cosmetics">Cosmetics</a>
+            <a href="#kids-garments">Kids Garments</a>
+            <a href="#gents-garments">Gents Garments</a>
+            <div class="mobile-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="badge">Delivery All Over Pakistan 🇵🇰</span>
+            <h1>Welcome to <br> <span>Abdul Rehman</span> Shopping Center</h1>
+            <p>Premium Quality General Store Items, Cosmetics, and Kids Garments under one roof. Cash on Delivery
+                Available.</p>
+            <div class="hero-buttons">
+                <a href="#general-store" class="btn btn-primary">Shop Now</a>
+                <a href="#whatsapp-contact" class="btn btn-outline" onclick="shareOnWhatsApp(event)"><i
+                        class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- General Store Section -->
+        <section id="general-store" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>General Store</h2>
+                    <p>Daily essentials and household items of the finest quality.</p>
+                </div>
+                <div class="product-grid" id="grid-general">
+                    <!-- Products will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cosmetics Section -->
+        <section id="cosmetics" class="section bg-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Cosmetics</h2>
+                    <p>Branded and high-quality cosmetics for your daily glow.</p>
+                </div>
+                <div class="product-grid" id="grid-cosmetics">
+                    <!-- Products will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Kids Garments Section -->
+        <section id="kids-garments" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Kids Garments</h2>
+                    <p>Comfortable, stylish, and durable clothing for kids.</p>
+                </div>
+                <div class="product-grid" id="grid-kids">
+                    <!-- Products will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gents Garments Section -->
+        <section id="gents-garments" class="section bg-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Gents Garments</h2>
+                    <p>Premium quality unstitched and stitched clothes for men.</p>
+                </div>
+                <div class="product-grid" id="grid-gents">
+                    <!-- Products will be injected by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Overlay / Modal -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be injected by JS -->
+                <div class="empty-cart-msg">Your cart is currently empty.</div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-price">Rs 0</span>
+                </div>
+                <!-- Checkout Form -->
+                <form id="checkout-form" class="checkout-form hidden">
+                    <h4>Checkout Details</h4>
+                    <div class="form-row">
+                        <input type="text" id="order-name" name="name" placeholder="Full Name" required>
+                        <input type="tel" id="order-phone" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="email" id="order-email" name="email" placeholder="Email (Optional)">
+                    </div>
+                    <div class="form-row">
+                        <select id="order-province" name="province" required>
+                            <option value="" disabled selected>Select Province</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sindh">Sindh</option>
+                            <option value="KPK">Khyber Pakhtunkhwa</option>
+                            <option value="Balochistan">Balochistan</option>
+                            <option value="Islamabad">Islamabad (ICT)</option>
+                            <option value="Gilgit Baltistan">Gilgit Baltistan</option>
+                            <option value="AJK">Azad Kashmir</option>
+                        </select>
+                        <input type="text" id="order-city" name="city" placeholder="City" required>
+                    </div>
+                    <textarea id="order-address" name="address" placeholder="Complete Delivery Address"
+                        required></textarea>
+                    <textarea id="order-notes" name="notes" placeholder="Order Notes (Optional)" rows="2"></textarea>
+
+                    <div class="payment-methods">
+                        <label>
+                            <input type="radio" name="payment" value="cod" checked>
+                            <span>Cash on Delivery (COD)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="net">
+                            <span>Net Payment / Bank Transfer</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Confirm Order</button>
+                    <button type="button" class="btn btn-outline w-100 mt-2" id="back-to-cart">Back to Cart</button>
+                </form>
+
+                <button class="btn btn-primary w-100" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Abdul Rehman <span>Shopping Center</span></h3>
+                <p>We provide the best quality products with nationwide delivery across Pakistan.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#general-store">General Store</a>
+                <a href="#cosmetics">Cosmetics</a>
+                <a href="#kids-garments">Kids Garments</a>
+                <a href="#gents-garments">Gents Garments</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Abdul Rehman Shopping Center, Anarkali Bazar, Fort Abbas</p>
+                <p><i class="fas fa-phone-alt"></i> 0308-5224227</p>
+                <p><i class="fas fa-envelope"></i> info@arsc.com.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Abdul Rehman Shopping Center. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-overlay" id="lightbox-overlay">
+        <button class="close-lightbox" id="close-lightbox" aria-label="Close Image"><i
+                class="fas fa-times"></i></button>
+        <button class="lightbox-btn prev-lightbox" id="prev-lightbox" aria-label="Previous Image">&#10094;</button>
+        <img src="" alt="Fullscreen Image" class="lightbox-img" id="lightbox-img">
+        <button class="lightbox-btn next-lightbox" id="next-lightbox" aria-label="Next Image">&#10095;</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
